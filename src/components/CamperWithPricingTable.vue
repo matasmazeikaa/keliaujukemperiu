@@ -78,8 +78,9 @@ console.log(props.pricingTable);
 				:src="thumbnail.data?.attributes.url || ''"
 				:alt="thumbnail.data?.attributes.alternativeText || title || ''"
 				:quality="85"
-				width="320px"
-				height="250px"
+				srcset=""
+				width="720"
+				height="400"
 				format="webp"
 			/>
 		</NuxtLink>

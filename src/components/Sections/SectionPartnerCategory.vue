@@ -35,7 +35,7 @@ const props = defineProps<Props>();
 						<NuxtImg
 							:width="category.icon.data.attributes.width"
 							:height="category.icon.data.attributes.height"
-
+							srcset=""
 							class="mb-120 md:mb-16 relative z-10 mt-auto"
 							format="svg"
 							:src="category.icon.data.attributes.url"

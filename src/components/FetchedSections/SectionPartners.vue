@@ -31,6 +31,7 @@ const data = computed(() => pageResponse?.data?.value?.data?.attributes ?? {});
 						:src="partner.attributes.url"
 						:alt="partner.attributes.alternativeText || `${partner.attributes.name} logotipas`"
 						:quality="100"
+						srcset=""
 						width="120px"
 					/>
 				</div>

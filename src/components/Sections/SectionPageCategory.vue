@@ -30,6 +30,7 @@ const props = defineProps<Props>();
 						<NuxtImg
 							width="624px"
 							height="400px"
+							srcset=""
 							class="image"
 							format="webp"
 							:src="category.image.data.attributes.url"

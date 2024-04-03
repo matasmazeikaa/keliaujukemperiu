@@ -55,8 +55,9 @@ console.log(config);
 						<NuxtImg
 							:src="`${image.attributes.url}`"
 							:alt="image.attributes.alternateText || ''"
-							width="720px"
-							height="520px"
+							width="1080"
+							srcset=""
+							height="720"
 							format="webp"
 							:quality="85"
 						/>

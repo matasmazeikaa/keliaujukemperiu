@@ -89,8 +89,9 @@ const shouldShowNuo = computed(() => !props.pricePerDay.includes('-'));
 				:src="thumbnail.data?.attributes.url || ''"
 				:alt="thumbnail.data?.attributes.alternativeText || title || ''"
 				:quality="85"
+				srcset=""
 				width="600px"
-				height="450px"
+				height="600px"
 				format="webp"
 			/>
 		</NuxtLink>

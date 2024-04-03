@@ -42,6 +42,7 @@ const image = computed(() => props.image);
 				:quality="85"
 				format="webp"
 				preload
+				srcset=""
 			/>
 			<div class="background-drop"/>
 			<div class="content container mx-auto">
@@ -53,6 +54,7 @@ const image = computed(() => props.image);
 						:quality="85"
 						:width="icon.data.attributes.width"
 						:height="icon.data.attributes.height"
+						srcset=""
 						class="mb-16 md:mb-40 mx-auto md:ml-0 md:mr-0"
 					/>
 					<h1 class="text-h1-mobile md:text-h1 mb-8 md:mb-16 text-center md:text-left">{{ title }}</h1>
