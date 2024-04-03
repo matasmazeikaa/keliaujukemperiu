@@ -115,6 +115,8 @@ const checkIfScrolledBelowHeroSection = () => {
 const checkIfScrollingUpOrDown = () => {
 	const scrollPosition = window.scrollY;
 
+	const seasonalHeader = document.getElementById('seasonalHeader');
+
 	if (scrollPosition < (headerRef.value?.offsetHeight || 0)) {
 		isScrollingDown.value = false;
 
@@ -141,6 +143,7 @@ onMounted(() => {
 
 <template>
 	<header
+		id="headerRefId"
 		ref="headerRef"
 		class="header h-[7.2rem] lg:h-96"
 		:class="{

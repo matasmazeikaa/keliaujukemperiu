@@ -15,6 +15,8 @@ const props = defineProps<Props>();
 const hasMoreItems = computed(() => props.images.length > 6);
 
 const config = useRuntimeConfig();
+
+console.log(config);
 </script>
 
 <template>
@@ -50,11 +52,13 @@ const config = useRuntimeConfig();
 							<ZoomIn />
 						</div>
 
-						<img
-							:src="`${config.public.strapi.url}${image.attributes.url}`"
+						<NuxtImg
+							:src="`${image.attributes.url}`"
 							:alt="image.attributes.alternateText || ''"
-							width="720"
-							height="520"
+							width="720px"
+							height="520px"
+							format="webp"
+							:quality="85"
 						/>
 
 						<div

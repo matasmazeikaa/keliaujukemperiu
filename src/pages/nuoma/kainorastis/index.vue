@@ -4,6 +4,8 @@ const {
 	find,
 } = useStrapi();
 
+const currentScrollPosition = ref(0);
+
 const { data } = await useAsyncData(
 	'rentpricing',
 	() => findOne('rentpricing', {
@@ -61,8 +63,6 @@ const { data: campers } = await useAsyncData(
 	}),
 );
 
-console.log(campers);
-
 useHead({
 	title: pageData.value?.seo.metaTitle,
 	meta: [
@@ -74,24 +74,72 @@ useHead({
 	],
 });
 
-console.log(pageData);
+const isScrollingDown = ref(false);
+
+const checkIfScrolledBelowPricingTable = () => {
+	const pricingTable = document.getElementById('pricing');
+
+	if (!pricingTable) {
+		return;
+	}
+
+	const pricingTableBottom = pricingTable.getBoundingClientRect().bottom;
+
+	console.log(isScrollingDown.value);
+
+	if (pricingTableBottom < -200 && !isScrollingDown.value) {
+		document.getElementById('seasonalHeader')?.classList.add('hidden-top');
+	} else {
+		document.getElementById('seasonalHeader')?.classList.remove('hidden-top');
+	}
+};
+
+const checkIfScrollingUpOrDown = () => {
+	const scrollPosition = window.scrollY;
+
+	if (scrollPosition > currentScrollPosition.value) {
+		isScrollingDown.value = true;
+		// transition header top with transform
+	} else {
+		isScrollingDown.value = false;
+	}
+
+	currentScrollPosition.value = scrollPosition;
+};
+
+onMounted(() => {
+	const seasonalHeader = document.getElementById('seasonalHeader');
+
+	window.addEventListener('scroll', () => {
+		checkIfScrollingUpOrDown();
+		checkIfScrolledBelowPricingTable();
+	});
+});
+
 </script>
 
 <template>
 	<SectionHeroSubpage
+		id="pricingTitle"
 		:title="pageData.title"
 		:subtitle="pageData.subtitle"
 	/>
 
 	<section class="section-padding py-80">
 		<div class="container mx-auto">
-			<div class="mb-48">
+			<div
+				id="pricing"
+				class="mb-48"
+			>
 				<h4 class="text-h3 mb-24">Sezono metas</h4>
-				<h5 class="mb-16 text-h5">Sausio 6 d. – Balandžio 30 d. ir Spalio 1 d. – Gruodžio 20 d. <span class="text-gray">S (pigiausios kainos)</span></h5>
+				<h5 class="mb-16 text-h5">Sausio 6 d. – Balandžio 30 d. ir Spalio 1 d. – Gruodžio 20 d. <span class="text-gray">S (mažiausios kainos)</span></h5>
 				<h5 class="mb-16 text-h5">Gegužės 1 d. – Birželio 15 d. ir Rugsėjo 1 d. – Rugsėjo 30 d. <span class="text-green">M (vidutinės kainos)</span></h5>
-				<h5 class="mb-16 text-h5">Birželio 16 d. – Rugpjūčio 31 d. ir Gruodžio 21 d. – Sausio 4 d. <span class="text-red">L (didžiausios kainos)</span></h5>
+				<h5 class="mb-16 text-h5">Birželio 16 d. – Rugpjūčio 31 d. ir Gruodžio 21 d. – Sausio 4 d. <span class="text-red">L (aukščiausios kainos)</span></h5>
 			</div>
-			<div class="sticky top-64 p-24 bg-white mb-64">
+			<div
+				id="seasonalHeader"
+				class="sticky top-0 p-24 bg-white mb-64 visible-top"
+			>
 				<p class="mb-24 text-h4 text-bold text-center">Pasirinkite sezoną</p>
 				<div class="flex justify-center w-full">
 					<Button
@@ -158,3 +206,14 @@ console.log(pageData);
 
 	<GotQuestionsSection />
 </template>
+
+<style>
+.hidden-top {
+	transform: translateY(-100%) !important;
+}
+
+.visible-top {
+	transform: translateY(0);
+	transition: transform 0.2s;
+}
+</style>
