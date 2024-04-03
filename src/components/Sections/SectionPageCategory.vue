@@ -28,8 +28,8 @@ const props = defineProps<Props>();
 						:to="category.to"
 					>
 						<NuxtImg
-							width="624"
-							height="400"
+							width="624px"
+							height="400px"
 							class="image"
 							format="webp"
 							:src="category.image.data.attributes.url"

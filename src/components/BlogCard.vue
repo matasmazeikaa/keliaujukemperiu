@@ -28,8 +28,8 @@ const to = `/naujienos/${props.slug}`;
 	>
 		<NuxtImg
 			class="hero-image w-[40rem] h-[24rem] object-cover mb-16 md:mb-32"
-			width="400"
-			height="240"
+			width="400px"
+			height="240px"
 			:src="thumbnail.data.attributes.url"
 			:alt="thumbnail.data.attributes.alternateText || title"
 			:quality="85"

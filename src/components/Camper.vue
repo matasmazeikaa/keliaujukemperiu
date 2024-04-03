@@ -85,7 +85,6 @@ const shouldShowNuo = computed(() => !props.pricePerDay.includes('-'));
 		>
 			<NuxtImg
 				v-if="thumbnail.data?.attributes.url"
-				sizes="xxl:100vw xl:100vw lg:100vw md:100vw sm:100vw xs:100vw"
 				class="hero-image max-w-[60rem] h-auto lg:h-[45rem] w-full object-cover"
 				:src="thumbnail.data?.attributes.url || ''"
 				:alt="thumbnail.data?.attributes.alternativeText || title || ''"

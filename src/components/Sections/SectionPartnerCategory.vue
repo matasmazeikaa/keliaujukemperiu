@@ -42,8 +42,8 @@ const props = defineProps<Props>();
 							:alt="category.icon.data.attributes.alternateText || ''"
 						/>
 						<NuxtImg
-							width="624"
-							height="400"
+							width="624px"
+							height="400px"
 							class="image"
 							format="webp"
 							:src="category.image.data.attributes.url"
