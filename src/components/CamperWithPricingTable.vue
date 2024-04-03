@@ -69,7 +69,7 @@ console.log(props.pricingTable);
 <template>
 	<div class="w-full h-full flex flex-col">
 		<NuxtLink
-			to="camperRoute"
+			:to="camperRoute"
 			class="mb-24 hero-image h-auto lg:h-[25rem] w-full object-cover"
 		>
 			<NuxtImg
