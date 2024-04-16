@@ -51,7 +51,7 @@ function loadGtag() {
 
 function loadGtag2() {
 	// Replace 'GA_MEASUREMENT_ID' with your actual Google Analytics Measurement ID
-	const GA_MEASUREMENT_ID = 'G-R5110Y4W22';
+	const GA_MEASUREMENT_ID = 'G-PCCPB0N854';
 
 	// Create a script element
 	const script = document.createElement('script');
