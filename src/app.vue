@@ -23,6 +23,10 @@ const { find } = useStrapi();
 const context = useNuxtApp();
 
 function loadGtag() {
+	if (!document) {
+		return;
+	}
+
 	// Replace 'GA_MEASUREMENT_ID' with your actual Google Analytics Measurement ID
 	const GA_MEASUREMENT_ID = 'G-R5110Y4W22';
 
@@ -50,6 +54,10 @@ function loadGtag() {
 }
 
 function loadGtag2() {
+	if (!document) {
+		return;
+	}
+
 	// Replace 'GA_MEASUREMENT_ID' with your actual Google Analytics Measurement ID
 	const GA_MEASUREMENT_ID = 'G-PCCPB0N854';
 
@@ -78,6 +86,10 @@ function loadGtag2() {
 
 // Function to load Facebook Pixel script
 function loadFacebookPixel() {
+	if (!document) {
+		return;
+	}
+
 	// Replace 'YOUR_PIXEL_ID' with your actual Facebook Pixel ID
 	const YOUR_PIXEL_ID = '252158580555746';
 
