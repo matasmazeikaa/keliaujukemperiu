@@ -37,8 +37,6 @@ useHead({
 		},
 	],
 });
-
-console.log(partner.value);
 </script>
 
 <template>

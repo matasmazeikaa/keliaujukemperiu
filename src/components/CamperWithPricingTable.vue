@@ -60,10 +60,6 @@ const camperRoute = computed(() => {
 
 	return '';
 });
-
-const shouldShowNuo = computed(() => !props.pricePerDay.includes('-'));
-
-console.log(props.pricingTable);
 </script>
 
 <template>

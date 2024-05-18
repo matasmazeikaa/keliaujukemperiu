@@ -12,9 +12,7 @@ const { data } = await useAsyncData(
 		populate: ['deep'],
 	}),
 );
-// 01/06 - 04/30 ir 10/01 - 12/20
-// 05/01 - 06/15 ir 09/01 - 09/30
-// 06/16 - 08/31 ir 12/21 - 01/04
+
 const getCurrentSeason = () => {
 	const date = new Date();
 	const month = date.getMonth() + 1;
@@ -84,8 +82,6 @@ const checkIfScrolledBelowPricingTable = () => {
 	}
 
 	const pricingTableBottom = pricingTable.getBoundingClientRect().bottom;
-
-	console.log(isScrollingDown.value);
 
 	if (pricingTableBottom < -200 && !isScrollingDown.value) {
 		document.getElementById('seasonalHeader')?.classList.add('hidden-top');
