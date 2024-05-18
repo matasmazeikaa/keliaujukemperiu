@@ -14,6 +14,18 @@ const { data: campers } = await useAsyncData(
 	}),
 );
 
+const { data: allCampers } = await useAsyncData(
+	'campers-buy-page-list-real',
+	() => find('campers', {
+		populate: 'deep',
+		filters: {
+			isForSale: true,
+			isCaravan: false,
+		},
+		sort: 'title:asc',
+	}),
+);
+
 const camper = computed(() => campers?.value?.data[0].attributes || {
 	images: {
 		data: [],
@@ -63,20 +75,20 @@ useHead({
 		:infos="camper.camperPriceInfo.map(({ title }) => title)"
 	/>
 
-	<!-- <section
-		v-if="partner.campers.data.length"
+	<section
 		class="section-padding my-80"
 	>
 		<div class="container mx-auto">
-			<h2 class="mb-24 md:mb-64 text-h1-mobile md:text-h2">Vietoje turime šiuos modelius</h2>
+			<h2 class="mb-24 md:mb-64 text-h1-mobile md:text-h2">Kiti modeliai</h2>
 			<Camper
-				v-for="{ attributes: camper } in partner.campers.data"
-				:key="camper.title"
+				v-for="{ attributes } in allCampers?.data"
+				:key="attributes?.title"
 				class="last:mb-0 mb-80"
-				v-bind="camper"
+				v-bind="attributes"
 			/>
 		</div>
-	</section> -->
+	</section>
+
 
 	<GotQuestionsSection/>
 </template>

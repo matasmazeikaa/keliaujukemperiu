@@ -14,6 +14,18 @@ const { data: campers } = await useAsyncData(
 	}),
 );
 
+const { data: allCampers } = await useAsyncData(
+	'caravan-rent-page-list-real',
+	() => find('campers', {
+		populate: 'deep',
+		filters: {
+			isForRent: true,
+			isCaravan: true,
+		},
+		sort: 'title:asc',
+	}),
+);
+
 const camper = computed(() => campers?.value?.data[0].attributes || {
 	images: {
 		data: [],
@@ -67,6 +79,20 @@ useHead({
 		]"
 		:infos="['Civilinis ir KASKO draudimai su nuomos paslauga! Frančizė tik 300-800 eur.']"
 	/>
+
+	<section
+		class="section-padding my-80"
+	>
+		<div class="container mx-auto">
+			<h2 class="mb-24 md:mb-64 text-h1-mobile md:text-h2">Kiti modeliai</h2>
+			<Camper
+				v-for="{ attributes } in allCampers?.data"
+				:key="attributes?.title"
+				class="last:mb-0 mb-80"
+				v-bind="attributes"
+			/>
+		</div>
+	</section>
 
 	<GotQuestionsSection/>
 </template>

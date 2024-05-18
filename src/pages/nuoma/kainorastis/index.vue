@@ -132,9 +132,9 @@ onMounted(() => {
 				class="mb-48"
 			>
 				<h4 class="text-h3 mb-24">Sezono metas</h4>
-				<h5 class="mb-16 text-h5">Sausio 6 d. – Balandžio 30 d. ir Spalio 1 d. – Gruodžio 20 d. <span class="text-gray">S (mažiausios kainos)</span></h5>
-				<h5 class="mb-16 text-h5">Gegužės 1 d. – Birželio 15 d. ir Rugsėjo 1 d. – Rugsėjo 30 d. <span class="text-green">M (vidutinės kainos)</span></h5>
-				<h5 class="mb-16 text-h5">Birželio 16 d. – Rugpjūčio 31 d. ir Gruodžio 21 d. – Sausio 4 d. <span class="text-red">L (aukščiausios kainos)</span></h5>
+				<h5 class="mb-16 text-h5">Sausio 6 d. – Balandžio 30 d. ir Spalio 1 d. – Gruodžio 20 d. <span class="text-gray">S</span></h5>
+				<h5 class="mb-16 text-h5">Gegužės 1 d. – Birželio 15 d. ir Rugsėjo 1 d. – Rugsėjo 30 d. <span class="text-green">M</span></h5>
+				<h5 class="mb-16 text-h5">Birželio 16 d. – Rugpjūčio 31 d. ir Gruodžio 21 d. – Sausio 4 d. <span class="text-red">H</span></h5>
 			</div>
 			<div
 				id="seasonalHeader"
@@ -163,7 +163,7 @@ onMounted(() => {
 						:dark-white="selectedSeason !== 'seasonL'"
 						@click="selectedSeason = 'seasonL'"
 					>
-						<p>Sezonas L</p>
+						<p>Sezonas H</p>
 						<p class="hidden md:block">(06/16 - 08/31 ir 12/21 - 01/04)</p>
 					</Button>
 				</div>
