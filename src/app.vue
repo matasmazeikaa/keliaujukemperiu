@@ -23,7 +23,7 @@ const { find } = useStrapi();
 const context = useNuxtApp();
 
 function loadGtag() {
-	if (!document) {
+	if (process.server) {
 		return;
 	}
 
@@ -54,7 +54,7 @@ function loadGtag() {
 }
 
 function loadGtag2() {
-	if (!document) {
+	if (process.server) {
 		return;
 	}
 
@@ -86,7 +86,7 @@ function loadGtag2() {
 
 // Function to load Facebook Pixel script
 function loadFacebookPixel() {
-	if (!document) {
+	if (process.server) {
 		return;
 	}
 
