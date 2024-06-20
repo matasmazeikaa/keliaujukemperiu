@@ -133,11 +133,10 @@ onMounted(() => {
 				<h5 class="mb-16 text-h5">Birželio 16 d. – Rugpjūčio 31 d. ir Gruodžio 21 d. – Sausio 4 d. <span class="text-red">H</span></h5>
 			</div>
 			<div
-				class="mb-48"
-			>
-				<h4 class="text-h3 mb-8">SPECIALUS PASIŪLYMAS!</h4>
-				<h5 class="mb-16 text-h5">Užsakant Gegužės mėnesį suteiksime iki <span class="text-primary-blue">20% nuolaidą</span> nuo kainoraščio!</h5>
-			</div>
+				v-if="pageData?.specialOffer"
+				v-html="pageData?.specialOffer"
+			/>
+
 			<div
 				id="seasonalHeader"
 				class="sticky top-0 p-24 bg-white mb-64 visible-top"

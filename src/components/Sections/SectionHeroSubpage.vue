@@ -10,7 +10,7 @@ defineProps<Props>();
 
 <template>
 	<section
-		class="relative section-padding mt-[7.2rem] lg:mt-96 bg-primary-black py-20 text-center"
+		class="relative section-padding mt-[7.2rem] xl:mt-96 bg-primary-black py-20 text-center"
 		:class="{
 			'md:py-100': !mobile,
 			'py-20': mobile,

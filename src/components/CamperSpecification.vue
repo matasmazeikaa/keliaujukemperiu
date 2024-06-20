@@ -51,7 +51,7 @@ const getSpecification = computed(() => {
 		};
 	case 'width':
 		return {
-			text: 'Plotis',
+			text: 'Ilgis',
 			icon: resolveComponent('IconWidth'),
 		};
 	case 'height':

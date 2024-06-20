@@ -36,7 +36,7 @@ const camper = computed(() => campers?.value?.data[0].attributes || {
 });
 
 useHead({
-	title: camper.value.seo?.metaTitle,
+	title: getDefaultCamperMetaTitle(camper.value.title, camper.value.seo?.metaTitle),
 	meta: [
 		{
 			hid: 'description',

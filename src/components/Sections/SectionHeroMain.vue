@@ -30,8 +30,8 @@ const image = computed(() => props.image);
 		id="hero-section"
 		class="hero-section section-padding"
 	>
-		<div class="h-[7.2rem] lg:h-96" />
-		<div class="container mx-auto mt-[7.2rem] lg:mt-96">
+		<div class="h-[7.2rem] xl:h-96" />
+		<div class="container mx-auto mt-[7.2rem] xl:mt-96">
 			<NuxtImg
 				class="hero-image"
 				sizes="xxl:100vw xl:100vw lg:100vw md:100vw sm:100vw xs:100vw"

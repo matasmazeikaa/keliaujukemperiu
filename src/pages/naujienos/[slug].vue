@@ -48,7 +48,7 @@ useHead({
 </script>
 
 <template>
-	<div class="h-[7.2rem] lg:h-96"/>
+	<div class="h-[7.2rem] xl:h-96"/>
 	<section class="section-padding mt-20 md:mt-40">
 		<div class="container mx-auto text-center max-w-[72rem]">
 			<div class="mx-auto mb-8 md:mb-12 text-label flex gap-4 justify-center text-center">

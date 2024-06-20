@@ -4,12 +4,20 @@
 
 @layer base {
 	:root {
-		--primary-yellow: #FFBD59;
-		--primary-blue: #7389EB;
+		--primary-yellow: #ffbd59;
+		--primary-blue: #7389eb;
 		--primary-black: #272830;
 		--primary-white: #ffffff;
-		--secondary-white: #EDEDED;
-		--gray: #9A9AAC;
+		--secondary-white: #ededed;
+		--gray: #9a9aac;
+	}
+
+	ol {
+		list-style-type: decimal;
+	}
+
+	ul {
+		list-style-type: disc;
 	}
 
 	#__nuxt {
@@ -47,6 +55,10 @@
 	h4 {
 		@apply text-h4-mobile;
 		font-family: 'Bricolage Grotesque';
+	}
+
+	p {
+		@apply text-body-2;
 	}
 
 	.text-h1,
@@ -94,7 +106,6 @@
 	}
 
 	@screen md {
-
 		.section-margin {
 			margin: 0 4.2rem;
 		}

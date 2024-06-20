@@ -4,7 +4,11 @@ const route = useRoute();
 
 const { slug } = route.params;
 
-const { data: campers } = await useAsyncData(
+const { data: campers } = await useAsyncData<{
+	data: {
+		attributes: any;
+	}[];
+}>(
 	`campers-caravan-rent-${slug}`,
 	() => find('campers', {
 		populate: 'deep',
@@ -36,7 +40,7 @@ const camper = computed(() => campers?.value?.data[0].attributes || {
 });
 
 useHead({
-	title: camper.value.seo?.metaTitle,
+	title: getDefaultCamperMetaTitle(camper.value.title, camper.value.seo?.metaTitle),
 	meta: [
 		{
 			hid: 'description',

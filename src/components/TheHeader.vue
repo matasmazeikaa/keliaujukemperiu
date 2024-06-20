@@ -15,6 +15,7 @@ const isWhiteLocal = ref(false);
 const hoveredNavItem = ref<null|number>(null);
 const currentScrollPosition = ref(0);
 const isScrollingDown = ref(false);
+const isMobileMenuOpen = ref(false);
 
 const { data: blogs } = await useAsyncData(
 	'blogs',
@@ -31,6 +32,24 @@ const blogLink = hasBlogs.value ? {
 } : null;
 
 const props = defineProps<Props>();
+const router = useRouter();
+
+const openedMobileSubmenu = ref<null|number>(null);
+
+const handleItemClick = (index: number, item: any) => {
+	if (!item.subpages) {
+		router.push(item.to);
+		isMobileMenuOpen.value = false;
+
+		return;
+	}
+
+	if (openedMobileSubmenu.value === index) {
+		openedMobileSubmenu.value = null;
+	} else {
+		openedMobileSubmenu.value = index;
+	}
+};
 
 const items = computed(() => [
 	{
@@ -83,8 +102,6 @@ const items = computed(() => [
 		to: '/duk',
 	},
 ].filter(Boolean));
-
-const isMobileMenuOpen = ref(false);
 
 const isWhite = computed(() => isWhiteLocal.value || props.white);
 
@@ -145,7 +162,7 @@ onMounted(() => {
 	<header
 		id="headerRefId"
 		ref="headerRef"
-		class="header h-[7.2rem] lg:h-96"
+		class="header h-[7.2rem] xl:h-96"
 		:class="{
 			'bg-white': isWhite,
 			'bg-transparent': !isWhite,
@@ -172,12 +189,12 @@ onMounted(() => {
 
 					<div class="flex items-center gap-32">
 						<ul
-							class="gap-32 hidden items-center lg:flex"
+							class="gap-32 hidden items-center xl:flex list-none"
 						>
 							<li
 								v-for="(item, index) in items"
 								:key="item.title"
-								class="cursor-pointer dropdown"
+								class="cursor-pointer dropdown list-none"
 							>
 								<NuxtLink
 									:to="item.to"
@@ -223,7 +240,7 @@ onMounted(() => {
 								+37061809966
 							</a>
 						</div>
-						<div class="hidden lg:block">
+						<div class="hidden xl:block">
 							<Button
 								to="/kontaktai"
 							>
@@ -234,7 +251,7 @@ onMounted(() => {
 				</div>
 				<div
 					id="hamburger-1"
-					class="hamburger block lg:hidden ml-32 relative z-10"
+					class="hamburger block xl:hidden ml-32 relative z-10"
 					:class="{ 'is-active': isMobileMenuOpen }"
 					@click="isMobileMenuOpen = !isMobileMenuOpen"
 				>
@@ -259,22 +276,51 @@ onMounted(() => {
 			:class="{ 'popup--active': isMobileMenuOpen }"
 		>
 			<div class="h-full flex flex-col items-center justify-center p-96">
-				<ul class="flex flex-col text-center mt-auto">
+				<ul class="flex flex-col text-center items-center list-none">
 					<li
-						v-for="item in items"
+						v-for="item, index in items"
 						:key="item.title"
 					>
-						<NuxtLink
-							:to="item.to"
-							class="text-body-1 hover:opacity-75 transition-opacity block text-black p-20"
-							@click="isMobileMenuOpen = false"
+						<div class="flex items-center">
+							<NuxtLink
+								:to="item.to"
+								class="text-body-1 hover:opacity-75 transition-opacity block text-black p-12"
+								@click="handleItemClick(index, item)"
+							>
+								{{ item.title }}
+							</NuxtLink>
+
+							<ArrowRight
+								v-if="item?.subpages"
+								:class="{
+									'rotate-90': openedMobileSubmenu !== index,
+									'rotate-270': openedMobileSubmenu === index,
+								}"
+							/>
+						</div>
+
+						<div
+							v-if="item.subpages && openedMobileSubmenu === index"
+							class="flex flex-col gap-16 align-center"
 						>
-							{{ item.title }}
-						</NuxtLink>
+							<NuxtLink
+								v-for="key, value in item.subpages"
+								:key="key"
+								:to="key"
+								class="text-body-2 cursor-pointer hover:opacity-75 transition-opacity"
+								:class="{
+									'text-white': !isWhite,
+									'text-primary-black': isWhite,
+								}"
+								@click="isMobileMenuOpen = false; openedMobileSubmenu = null;"
+							>
+								{{ value }}
+							</NuxtLink>
+						</div>
 					</li>
 				</ul>
 
-				<div class="flex flex-col text-center mt-24 max-w-[32.8rem] w-full">
+				<div class="flex flex-col text-center mt-16 max-w-[32.8rem] w-full">
 					<div class="mb-16">
 						<a
 							class="phone-number text-primary-blue"
@@ -333,6 +379,10 @@ onMounted(() => {
 .is-blur-hovered {
 	transition: all 0.1s ease-in-out;
 	filter: blur(2px);
+}
+
+.rotate-270 {
+	transform: rotate(270deg);
 }
 
 /* Change color of dropdown links on hover */
@@ -456,6 +506,7 @@ onMounted(() => {
   position: fixed;
   top: 0;
   transform: translateX(100%);
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .popup.popup--active {

@@ -153,7 +153,7 @@ export default defineNuxtConfig({
 		'@nuxtjs/tailwindcss',
 		'@nuxt/image',
 		'@formkit/nuxt',
-		'@unlighthouse/nuxt',
+		// '@unlighthouse/nuxt',
 		'@vueuse/nuxt',
 		'nuxt-headlessui',
 		'nuxt-delay-hydration',
@@ -189,5 +189,5 @@ export default defineNuxtConfig({
 	},
 
 	// unlighthouse
-	unlighthouse: {},
+	// unlighthouse: {},
 });
