@@ -38,8 +38,9 @@ const openedMobileSubmenu = ref<null|number>(null);
 
 const handleItemClick = (index: number, item: any) => {
 	if (!item.subpages) {
-		router.push(item.to);
 		isMobileMenuOpen.value = false;
+		enableBodyScroll(document.body);
+		router.push(item.to);
 
 		return;
 	}
@@ -131,8 +132,6 @@ const checkIfScrolledBelowHeroSection = () => {
 
 const checkIfScrollingUpOrDown = () => {
 	const scrollPosition = window.scrollY;
-
-	const seasonalHeader = document.getElementById('seasonalHeader');
 
 	if (scrollPosition < (headerRef.value?.offsetHeight || 0)) {
 		isScrollingDown.value = false;
@@ -283,8 +282,8 @@ onMounted(() => {
 					>
 						<div class="flex items-center">
 							<NuxtLink
-								:to="item.to"
-								class="text-body-1 hover:opacity-75 transition-opacity block text-black p-12"
+								:to="item?.subpages ? null : item.to"
+								class="text-body-1 hover:opacity-75 transition-opacity block text-black p-12 cursor-pointer"
 								@click="handleItemClick(index, item)"
 							>
 								{{ item.title }}
@@ -307,11 +306,8 @@ onMounted(() => {
 								v-for="key, value in item.subpages"
 								:key="key"
 								:to="key"
-								class="text-body-2 cursor-pointer hover:opacity-75 transition-opacity"
-								:class="{
-									'text-white': !isWhite,
-									'text-primary-black': isWhite,
-								}"
+								class="text-body-2 cursor-pointer hover:opacity-75 transition-opacity text-primary-black"
+								:class="{ 'text-primary-black': isWhite, }"
 								@click="isMobileMenuOpen = false; openedMobileSubmenu = null;"
 							>
 								{{ value }}
