@@ -18,15 +18,29 @@ const getCurrentSeason = () => {
 	const month = date.getMonth() + 1;
 	const day = date.getDate();
 
-	if ((month === 1 && day >= 6) || (month === 2 && day <= 31) || (month === 3 && day <= 31) || (month === 4 && day <= 30) || (month === 10 && day <= 1) || (month === 11 && day <= 31) || (month === 12 && day <= 20)) {
+	if ((month === 1 && day >= 6)
+		|| (month === 2 && day <= 31)
+		|| (month === 3 && day <= 31)
+		|| (month === 4 && day <= 30)
+		|| (month === 10 && day <= 1)
+		|| (month === 11 && day <= 31)
+		|| (month === 12 && day <= 20)
+	) {
 		return 'seasonS';
 	}
 
-	if ((month === 5 && day >= 1) || (month === 6 && day <= 15) || (month === 9 && day <= 30)) {
+	if ((month === 5 && day >= 1)
+	|| (month === 6 && day <= 15)
+	|| (month === 9 && day <= 30)) {
 		return 'seasonM';
 	}
 
-	if ((month === 6 && day >= 16) || (month === 7 && day <= 31) || (month === 8 && day <= 31) || (month === 12 && day >= 21) || (month === 1 && day <= 4)) {
+	if ((month === 6 && day >= 16)
+		|| (month === 7 && day <= 31)
+		|| (month === 8 && day <= 31)
+		|| (month === 12 && day >= 21)
+		|| (month === 1 && day <= 4)
+	) {
 		return 'seasonL';
 	}
 
@@ -104,8 +118,6 @@ const checkIfScrollingUpOrDown = () => {
 };
 
 onMounted(() => {
-	const seasonalHeader = document.getElementById('seasonalHeader');
-
 	window.addEventListener('scroll', () => {
 		checkIfScrollingUpOrDown();
 		checkIfScrolledBelowPricingTable();

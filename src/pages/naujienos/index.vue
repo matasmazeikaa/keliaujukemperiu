@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import {
-	IProperty, PaginationByPage, Strapi4ResponseMany,
-} from '~/types';
+import { IProperty } from '~/types';
 
 const DEFAULT_PAGINATION = {
 	page: 1,
@@ -33,10 +31,6 @@ useHead({
 	],
 });
 
-const propertySearch = ref('');
-const propertySort = ref('asc');
-const totalProperties = ref(0);
-
 const { data: blogs } = await useAsyncData(
 	'blogs',
 	() => find<IProperty>('blogs', {
@@ -48,63 +42,6 @@ const { data: blogs } = await useAsyncData(
 	}),
 );
 
-const {
-	currentPage,
-	currentPageSize,
-	next: nextPage,
-	prev: prevPage,
-} = useOffsetPagination({
-	page: 1,
-	pageSize: 9,
-	total: totalProperties,
-});
-
-const fetchProperties = async () => {
-	const {
-		data,
-		meta,
-	} = await find<IProperty>('blogs', {
-		populate: 'deep',
-		filters: {
-			address: {
-				$contains: propertySearch.value,
-			},
-		},
-		sort: [
-			// @ts-ignore
-			{
-				price: propertySort.value,
-			},
-		],
-		pagination: {
-			page: currentPage.value,
-			pageSize: currentPageSize.value,
-		},
-	});
-
-	totalProperties.value = (meta?.pagination as PaginationByPage)?.total ?? 1;
-
-	blogs.value = {
-		...blogs.value,
-		data,
-	} as Strapi4ResponseMany<IProperty>;
-};
-
-totalProperties.value = (blogs.value?.meta?.pagination as PaginationByPage)?.total ?? 1;
-
-watch(propertySearch, () => {
-	currentPage.value = 1;
-
-	fetchProperties();
-});
-
-watch(propertySort, () => {
-	fetchProperties();
-});
-
-watch(currentPage, () => {
-	fetchProperties();
-});
 </script>
 
 <template>

@@ -1,6 +1,4 @@
-import {
-	ISubscriber, PaginationByPage,
-} from '~/types';
+import { ISubscriber } from '~/types';
 
 const DEFAULT_ALREADY_SUBSCRIBED = 658;
 

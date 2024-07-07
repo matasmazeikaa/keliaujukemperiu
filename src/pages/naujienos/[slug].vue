@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import dayjs from 'dayjs';
-import MarkdownIt from 'markdown-it';
 import 'dayjs/locale/lt';
 
 dayjs.locale('lt');
@@ -32,8 +31,6 @@ const blog = computed(() => blogs?.value?.data[0].attributes as IProperty || {
 const date = dayjs(blog.value.createdAt).format('MMMM D, YYYY');
 
 const promotedBlogs = computed(() => blog?.value?.promotedBlogs?.data ?? []);
-
-const markdown = new MarkdownIt();
 
 useHead({
 	title: blog.value.seo?.metaTitle,

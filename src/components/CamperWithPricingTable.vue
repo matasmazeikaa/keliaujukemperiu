@@ -34,10 +34,6 @@ interface Props {
 const props = defineProps<Props>();
 const route = useRoute();
 
-function numberWithCommas(x) {
-	return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-}
-
 const isSalePage = computed(() => route.path.includes('/prekyba'));
 const isRentPage = computed(() => route.path.includes('/nuoma'));
 

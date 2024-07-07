@@ -82,14 +82,6 @@ export default defineNuxtConfig({
 
 	css: ['~/assets/css/tailwind.css'],
 
-	// runtime config
-	runtimeConfig: {
-		public: {
-			siteUrl: APP_META.url || 'https://example.com',
-			language: APP_META.language,
-		},
-	},
-
 	image: {
 		providers: {
 			localImageSharp: {

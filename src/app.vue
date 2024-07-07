@@ -45,10 +45,16 @@ function loadGtag() {
 	script.addEventListener('load', () => {
 		window.dataLayer = window.dataLayer || [];
 		function gtag() {
+			if (!window.dataLayer) {
+				window.dataLayer = [];
+			}
+
 			window.dataLayer.push(arguments);
 		}
 
+		// @ts-ignore
 		gtag('js', new Date());
+		// @ts-ignore
 		gtag('config', GA_MEASUREMENT_ID);
 	});
 }

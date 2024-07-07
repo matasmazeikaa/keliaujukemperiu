@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-const {	find } = useStrapi();
+const { find } = useStrapi();
 const route = useRoute();
 
 const { slug } = route.params;

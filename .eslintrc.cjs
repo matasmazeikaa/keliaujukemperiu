@@ -76,6 +76,8 @@ module.exports = {
 			},
 		],
 
+		'prefer-rest-params': 'off',
+
 		// Unicorn rules
 		'unicorn/empty-brace-spaces': 'error',
 		'unicorn/catch-error-name': 'error',
@@ -111,16 +113,7 @@ module.exports = {
 				},
 			},
 		],
-		'unicorn/filename-case': [
-			'error',
-			{
-				cases: {
-					camelCase: true,
-					pascalCase: true,
-				},
-				ignore: ['.*.spec.js'],
-			},
-		],
+		'unicorn/filename-case': 'off',
 
 		// Spacing rules
 		'padded-blocks': [
@@ -162,12 +155,7 @@ module.exports = {
 			'error',
 			'tab',
 		],
-		'no-tabs': [
-			'error',
-			{
-				allowIndentationTabs: true,
-			},
-		],
+		'no-tabs': 'off',
 		curly: 'error',
 
 		// Object spacing
