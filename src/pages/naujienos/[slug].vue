@@ -73,7 +73,7 @@ useHead({
 				<BlogCard
 					v-for="{
 						attributes: {
-							title, thumbnail, previewSubtitle, author, createdAt, slug
+							title, thumbnail, previewSubtitle, author, createdAt, slug: cardSlug
 						}
 					} in promotedBlogs"
 					:key="title"
@@ -82,7 +82,7 @@ useHead({
 					:author="author"
 					:created-at="createdAt"
 					:thumbnail="thumbnail"
-					:slug="slug"
+					:slug="cardSlug"
 				/>
 			</div>
 		</div>

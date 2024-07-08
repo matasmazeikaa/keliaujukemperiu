@@ -43,7 +43,10 @@ const target = props.to?.includes('http') ? '_blank' : '_self';
 			}"
 		>
 			<Transition name="fade">
-				<div class=" absolute top-0 left-0 w-full h-full flex items-center justify-center">
+				<div
+					v-if="isLoading"
+					class="absolute top-0 left-0 w-full h-full flex items-center justify-center"
+				>
 					<div
 						v-if="isLoading"
 						class="loader fadeIn"

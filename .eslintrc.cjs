@@ -75,6 +75,7 @@ module.exports = {
 				patterns: ['..*'],
 			},
 		],
+		'import/no-relative-packages': 'off',
 
 		'prefer-rest-params': 'off',
 
@@ -157,6 +158,8 @@ module.exports = {
 		],
 		'no-tabs': 'off',
 		curly: 'error',
+
+		'import/no-unresolved': 'off',
 
 		// Object spacing
 		'destructuring-newline/object-property-newline': 2,
