@@ -1,5 +1,4 @@
 import formkit from '@formkit/themes/tailwindcss';
-import headlessui from '@headlessui/tailwindcss';
 import type { Config } from 'tailwindcss';
 
 const rootDir = process.cwd();
@@ -196,8 +195,5 @@ export default <Partial<Config>>{
 			},
 		},
 	},
-	plugins: [
-		headlessui({}),
-		formkit,
-	],
+	plugins: [formkit],
 };

@@ -140,15 +140,21 @@ export default defineNuxtConfig({
 		mode: 'init',
 	},
 
+	postcss: {
+		plugins: {
+			tailwindcss: {},
+			autoprefixer: {},
+		},
+	},
+
 	// modules
 	modules: [
+
 		'@nuxtjs/tailwindcss',
 		'@nuxt/image',
 		'@formkit/nuxt',
 		// '@unlighthouse/nuxt',
 		'@vueuse/nuxt',
-		'nuxt-headlessui',
-		'nuxt-delay-hydration',
 		'@nuxtjs/eslint-module',
 		'@nuxtjs/strapi',
 		'@nuxtjs/robots',
@@ -173,11 +179,6 @@ export default defineNuxtConfig({
 
 	eslint: {
 		eslintPath: 'eslint',
-	},
-
-	// headlessui
-	headlessui: {
-		prefix: 'H',
 	},
 
 	// unlighthouse
