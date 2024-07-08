@@ -1,8 +1,8 @@
-import { createOperationsGenerator } from '#image';
-import type { ProviderGetImage } from '@nuxt/image-edge';
 import { joinURL } from 'ufo';
 
-export const getImage: ProviderGetImage = (
+import { createOperationsGenerator } from '#image';
+
+export const getImage = (
 	src,
 	{
 		modifiers,

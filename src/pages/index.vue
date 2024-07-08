@@ -1,8 +1,32 @@
 <script lang="ts" setup>
-const {
-	hero,
-	sections,
-} = await useStrapiPage('home');
+const { findOne } = useStrapi();
+
+const { data } = await useAsyncData(
+	'page',
+	() => findOne<{hero: IHero, sections: ISection[], seo: ISeo}>('home-page', {
+		populate: ['deep,100'],
+	}),
+);
+
+const pageData = computed(() => data.value?.data.attributes);
+const hero = computed(() => pageData.value.hero);
+
+const { sectionsWithComponents } = useStrapiSection(pageData.value?.sections || []);
+
+const sections = computed(() => sectionsWithComponents);
+
+const seo = computed(() => pageData.value?.seo);
+
+useHead({
+	title: seo?.value?.metaTitle,
+	meta: [
+		{
+			hid: 'description',
+			name: 'description',
+			content: seo?.value?.metaDescription,
+		},
+	],
+});
 
 definePageMeta({
 	layout: 'dark-header',
@@ -25,8 +49,7 @@ definePageMeta({
 		{{ section.pageCategory }}
 	</Component>
 
-	<DelayHydration>
-		<LazyTestimonialsSection />
-	</DelayHydration>
+	<LazyTestimonialsSection />
+
 	<GotQuestionsSection/>
 </template>
