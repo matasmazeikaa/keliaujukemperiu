@@ -82,10 +82,10 @@ const target = props.to?.includes('http') ? '_blank' : '_self';
 }
 
 .button--dark-white {
-	background-color: transparent;
+	background-color: transparent !important;
 	transition: backdrop-filter 0.1s ease-in-out;
 	border: 1px solid var(--dark, #000);
-	color: #000;
+	color: #000 !important;
 }
 
 .button--white:hover {
