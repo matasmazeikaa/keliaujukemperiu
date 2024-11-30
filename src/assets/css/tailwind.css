@@ -33,6 +33,7 @@
 
 	button {
 		font-family: 'Montserrat';
+		text-align: center;
 
 		@apply button-style-1;
 	}
