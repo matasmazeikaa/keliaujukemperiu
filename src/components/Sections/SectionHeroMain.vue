@@ -96,6 +96,7 @@ const image = computed(() => props.image);
 	position: relative;
 	min-height: 800px;
 	height: 100dvh;
+	width: 100%;
 }
 
 .partners-list {
