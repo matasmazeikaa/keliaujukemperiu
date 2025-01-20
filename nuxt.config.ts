@@ -7,6 +7,10 @@ const APP_META = {
 export default defineNuxtConfig({
 	runtimeConfig: {
 		STRAPI_URL: process.env.STRAPI_URL,
+		public: {
+			siteUrl: APP_META.url,
+			language: APP_META.language,
+		},
 	},
 
 	routeRules: {
