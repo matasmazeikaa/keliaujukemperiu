@@ -195,6 +195,7 @@ useHead({
 			content: ogImageThumbnail.value,
 		},
 	],
+
 });
 
 useSchemaOrg([

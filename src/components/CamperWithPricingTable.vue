@@ -29,13 +29,15 @@ interface Props {
 		}[];
 	},
 	selectedSeason: 'seasonS' | 'seasonM' | 'seasonL';
+	overrideSale: boolean;
+	overrideRent: boolean;
 }
 
 const props = defineProps<Props>();
 const route = useRoute();
 
-const isSalePage = computed(() => route.path.includes('/prekyba'));
-const isRentPage = computed(() => route.path.includes('/nuoma'));
+const isSalePage = computed(() => (props.overrideSale ? true : route.path.includes('/prekyba')));
+const isRentPage = computed(() => (props.overrideRent ? true : route.path.includes('/nuoma')));
 
 const camperRoute = computed(() => {
 	if (isSalePage.value && props.isCaravan) {
