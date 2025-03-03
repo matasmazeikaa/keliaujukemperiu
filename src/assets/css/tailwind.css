@@ -99,7 +99,7 @@
 	}
 
 	.button-style-1 {
-		@apply text-center text-button text-white;
+		@apply text-button text-white;
 	}
 
 	.section-padding {
