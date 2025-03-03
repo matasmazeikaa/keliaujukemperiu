@@ -35,6 +35,10 @@ useHead({
 			name: 'description',
 			content: partner.value.seo?.metaDescription,
 		},
+		{
+			name: 'robots',
+			content: partner.value?.seo?.robots,
+		},
 	],
 });
 </script>

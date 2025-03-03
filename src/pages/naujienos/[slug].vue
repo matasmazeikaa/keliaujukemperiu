@@ -40,6 +40,10 @@ useHead({
 			name: 'description',
 			content: blog.value.seo?.metaDescription,
 		},
+		{
+			name: 'robots',
+			content: blog.value?.seo?.robots,
+		},
 	],
 });
 </script>

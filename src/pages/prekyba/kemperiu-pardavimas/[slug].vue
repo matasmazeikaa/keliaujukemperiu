@@ -43,6 +43,10 @@ useHead({
 			name: 'description',
 			content: camper.value.seo?.metaDescription,
 		},
+		{
+			name: 'robots',
+			content: camper.value?.seo?.robots,
+		},
 	],
 });
 </script>

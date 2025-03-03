@@ -196,4 +196,15 @@ useHead({
 		},
 	],
 });
+
+useSchemaOrg([
+	{
+		'@type': 'Organization',
+		name: 'Keliaujukemperiu.lt',
+		alternateName: "UAB 'Soteras'",
+		url: 'https://keliaujukemperiu.lt/',
+		logo: 'https://bythosapi.shop/keliaujukemperiu/uploads/medium_Pilnas_logo_baltas_horizontal_1_9b1d247f84.png',
+		sameAs: 'https://www.facebook.com/KeliaujuKemperiu/',
+	},
+]);
 </script>

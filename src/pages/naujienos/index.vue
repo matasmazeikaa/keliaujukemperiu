@@ -28,6 +28,10 @@ useHead({
 			name: 'description',
 			content: pageData.value?.seo?.metaDescription,
 		},
+		{
+			name: 'robots',
+			content: pageData.value?.seo?.robots,
+		},
 	],
 });
 
