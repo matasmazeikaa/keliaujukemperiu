@@ -96,6 +96,7 @@ definePageMeta({
 					v-bind="camper"
 					is-pricing-table
 					override-rent
+					selected-season="seasonM"
 				/>
 			</div>
 		</div>
@@ -113,6 +114,7 @@ definePageMeta({
 					v-bind="camper"
 					is-pricing-table
 					override-sale
+					selected-season="seasonM"
 				/>
 			</div>
 		</div>
