@@ -94,8 +94,8 @@ definePageMeta({
 					v-for="{ attributes: camper } in campers?.data"
 					:key="camper.title"
 					v-bind="camper"
-					override-sale
 					is-pricing-table
+					override-rent
 				/>
 			</div>
 		</div>
@@ -112,7 +112,7 @@ definePageMeta({
 					:key="camper.title"
 					v-bind="camper"
 					is-pricing-table
-					override-rent
+					override-sale
 				/>
 			</div>
 		</div>
