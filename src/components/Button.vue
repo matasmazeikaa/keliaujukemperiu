@@ -69,6 +69,7 @@ const target = props.to?.includes('http') ? '_blank' : '_self';
 	justify-content: center;
 	transition: opacity 0.1s ease-in-out;
 	width: 100%;
+	text-align: center !important;
 }
 
 .button:not(.button--white):hover {
