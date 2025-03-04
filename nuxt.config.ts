@@ -1,3 +1,5 @@
+import { resolve } from 'path';
+
 const APP_META = {
 	favicon: '/favicon.ico',
 	url: 'https://keliaujukemperiu.lt',
@@ -294,13 +296,6 @@ export default defineNuxtConfig({
 			statusCode: 410,
 		},
 	},
-
-	schemaOrg: {
-		defaults: false,
-	},
-	// app config
-	extends: ['nuxt-seo-kit'],
-
 	// server side rendering
 	ssr: true,
 
@@ -385,11 +380,11 @@ export default defineNuxtConfig({
 		'@nuxtjs/tailwindcss',
 		'@nuxt/image',
 		'@formkit/nuxt',
-		// '@unlighthouse/nuxt',
 		'@vueuse/nuxt',
 		'@nuxtjs/eslint-module',
 		'@nuxtjs/strapi',
-		'@nuxtjs/robots',
+		'@nuxtjs/seo',
+		'nuxt-schema-org',
 		'@zadigetvoltaire/nuxt-gtm',
 		'nuxt-swiper',
 		[
@@ -408,6 +403,10 @@ export default defineNuxtConfig({
 			},
 		],
 	],
+
+	schemaOrg: {
+		defaults: false,
+	},
 
 	eslint: {
 		eslintPath: 'eslint',

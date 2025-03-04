@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import MarkdownIt from 'markdown-it';
-
 interface Props {
 	title: string;
 	topImage: any;
@@ -9,8 +7,6 @@ interface Props {
 }
 
 defineProps<Props>();
-
-const markdown = new MarkdownIt();
 </script>
 
 <template>
@@ -42,7 +38,7 @@ const markdown = new MarkdownIt();
 				<h2 class="text-h4 md:text-h2 text-primary-black mb-16 md:mb-24">{{ title }}</h2>
 				<div
 					class="text-body-2 md:text-body-1 text-primary-black whitespace-break-spaces"
-					v-html="markdown.render(text)"
+					v-html="text"
 				/>
 			</div>
 		</div>
