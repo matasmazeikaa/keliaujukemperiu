@@ -10,7 +10,7 @@
 				:class="{ 'is-active': activeIndex === index }"
 				@click="toggleItem(index)"
 			>
-				<span class="text-h4">{{ item.question }}</span>
+				<h3 class="text-h4">{{ item.question }}</h3>
 				<span class="icon">
 					<svg
 						xmlns="http://www.w3.org/2000/svg"

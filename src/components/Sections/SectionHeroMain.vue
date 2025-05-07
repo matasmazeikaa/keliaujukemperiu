@@ -57,7 +57,7 @@ const image = computed(() => props.image);
 						srcset=""
 						class="mb-16 md:mb-40 mx-auto md:ml-0 md:mr-0"
 					/>
-					<h1 class="text-h1-mobile md:text-h1 mb-8 md:mb-16 text-center md:text-left">{{ title }}</h1>
+					<h1 class="h-3 mb-8 md:mb-16 text-center md:text-left">{{ title }}</h1>
 					<p class="text-body-2 md:text-body-1 text-center md:text-left mb-16 md:mb-32">{{ subtitle }}</p>
 					<div
 						v-if="hasValues"
