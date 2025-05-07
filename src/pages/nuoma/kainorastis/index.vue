@@ -88,6 +88,12 @@ useHead({
 			content: pageData.value?.seo?.robots,
 		},
 	],
+	script: pageData.value?.seo?.schemaorg && [
+		{
+			innerHTML: JSON.stringify(pageData.value?.seo?.schemaorg ?? {}),
+			type: 'application/json',
+		},
+	],
 });
 
 const isScrollingDown = ref(false);

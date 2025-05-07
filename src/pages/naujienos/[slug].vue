@@ -45,6 +45,12 @@ useHead({
 			content: blog.value?.seo?.robots,
 		},
 	],
+	script: blog.value?.seo?.schemaorg && [
+		{
+			innerHTML: JSON.stringify(blog.value?.seo?.schemaorg ?? {}),
+			type: 'application/json',
+		},
+	],
 });
 </script>
 

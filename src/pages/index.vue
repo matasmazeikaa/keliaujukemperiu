@@ -61,6 +61,12 @@ useHead({
 			content: seo?.value?.metaDescription,
 		},
 	],
+	script: seo?.value?.schemaorg && [
+		{
+			innerHTML: JSON.stringify(seo?.value?.schemaorg ?? {}),
+			type: 'application/json',
+		},
+	],
 });
 
 definePageMeta({

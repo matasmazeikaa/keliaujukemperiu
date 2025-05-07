@@ -48,6 +48,12 @@ useHead({
 			content: camper.value?.seo?.robots,
 		},
 	],
+	script: camper.value?.seo?.schemaorg && [
+		{
+			innerHTML: JSON.stringify(camper.value?.seo?.schemaorg ?? {}),
+			type: 'application/json',
+		},
+	],
 });
 </script>
 

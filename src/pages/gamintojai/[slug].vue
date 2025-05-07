@@ -40,6 +40,12 @@ useHead({
 			content: partner.value?.seo?.robots,
 		},
 	],
+	script: partner.value?.seo?.schemaorg && [
+		{
+			innerHTML: JSON.stringify(partner.value?.seo?.schemaorg ?? {}),
+			type: 'application/json',
+		},
+	],
 });
 </script>
 
