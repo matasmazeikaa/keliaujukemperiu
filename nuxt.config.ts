@@ -21,6 +21,14 @@ export default defineNuxtConfig({
 		},
 	},
 
+	nitro: {
+		// baseURL: APP_META.url,
+		prerender: {
+			crawlLinks: true,
+			failOnError: false,
+		},
+	},
+
 	routeRules: {
 		'/prekyba/kemperiai': {
 			redirect: {

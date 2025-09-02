@@ -8,21 +8,21 @@ const { data: gotQuestionsSection } = await useAsyncData(
 	}),
 );
 
-const title = computed(() => gotQuestionsSection.value?.data.attributes.title ?? '');
-const subtitle = computed(() => gotQuestionsSection.value?.data.attributes.subtitle ?? '');
-const ctaButton = computed(() => gotQuestionsSection.value?.data.attributes.ctaButton ?? {
+const title = computed(() => gotQuestionsSection.value?.data?.attributes.title ?? '');
+const subtitle = computed(() => gotQuestionsSection.value?.data?.attributes.subtitle ?? '');
+const ctaButton = computed(() => gotQuestionsSection.value?.data?.attributes.ctaButton ?? {
 	text: '',
 	to: '',
 });
-const image = computed(() => gotQuestionsSection.value?.data.attributes.image ?? '');
+const image = computed(() => gotQuestionsSection.value?.data?.attributes.image ?? '');
 </script>
 
 <template>
 	<section class="bg-primary-blue relative">
 		<NuxtImg
 			class="top-0 left-0 absolute w-full h-full object-cover"
-			:src="image.data.attributes.url"
-			:alt="image.data.attributes.alternateText || ''"
+			:src="image.data?.attributes.url"
+			:alt="image.data?.attributes.alternateText || ''"
 			:quality="85"
 			width="1280px"
 			height="432px"
