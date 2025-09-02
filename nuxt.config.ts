@@ -1,3 +1,4 @@
+import { url } from 'inspector';
 import { resolve } from 'path';
 
 const APP_META = {
@@ -7,6 +8,11 @@ const APP_META = {
 };
 
 export default defineNuxtConfig({
+	site: {
+		url: APP_META.url,
+		defaultLocale: 'lt',
+	},
+
 	runtimeConfig: {
 		STRAPI_URL: process.env.STRAPI_URL,
 		public: {
