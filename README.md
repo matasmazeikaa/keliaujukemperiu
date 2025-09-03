@@ -1,6 +1,6 @@
 # Setup
 
-### Make sure to use node 18
+### Make sure to use node >=20.19.0
 Make sure to install the dependencies:
 
 ```sh
