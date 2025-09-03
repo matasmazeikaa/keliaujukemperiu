@@ -1,13 +1,12 @@
+import { createOperationsGenerator } from '#image';
 import { joinURL } from 'ufo';
 
-import { createOperationsGenerator } from '#image';
-
 export const getImage = (
-	src,
+	src: any,
 	{
 		modifiers,
 		baseURL = 'http://localhost:1337/uploads',
-	} = {},
+	} = {} as any,
 ) => {
 	const operationsGenerator = createOperationsGenerator({
 		keyMap: {

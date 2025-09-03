@@ -354,6 +354,7 @@ export default defineNuxtConfig({
 		typeCheck: false,
 		tsConfig: {
 			compilerOptions: {
+				baseUrl: './',
 				forceConsistentCasingInFileNames: true,
 			},
 		},

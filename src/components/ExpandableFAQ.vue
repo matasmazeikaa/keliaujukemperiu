@@ -46,7 +46,7 @@
 <script setup>
 import { ref } from 'vue';
 
-const props = defineProps({
+defineProps({
 	items: {
 		type: Array,
 		required: true,
