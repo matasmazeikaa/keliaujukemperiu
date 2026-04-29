@@ -10,6 +10,12 @@ export const useSubscriber = () => {
 	const { create } = useStrapi<ISubscriber>();
 
 	const submitForm = async (data: any) => {
+		// Honeypot checks whether is bot
+		if (data.accept_terms) {
+			hasSubmited.value = true;
+
+			return;
+		}
 		isLoading.value = true;
 
 		try {

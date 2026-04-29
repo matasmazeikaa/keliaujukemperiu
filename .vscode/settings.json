@@ -1,16 +1,20 @@
 {
 	"scss.validate": false,
 	"css.validate": false,
+	"[vue]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.formatOnSave": false
+	},
 	"editor.formatOnSave": true,
 	"[typescript]": {
-		"editor.defaultFormatter": "dbaeumer.vscode-eslint"
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
 	"[typescriptreact]": {
-		"editor.defaultFormatter": "dbaeumer.vscode-eslint"
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
-	"editor.codeActionsOnSave": {
-		"source.fixAll.eslint": "explicit"
-	},
+	// "editor.codeActionsOnSave": {
+	// 	"source.fixAll.eslint": "explicit"
+	// },
 	"eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact", "vue"],
 	"typescript.tsdk": "node_modules/typescript/lib",
 	"cSpell.words": ["Strapi"]
