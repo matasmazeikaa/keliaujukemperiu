@@ -63,6 +63,19 @@ const {
 						placeholder="Kokia informacija domina Jus?"
 						validation="length:3,1024"
 					/>
+					<FormKit
+						type="checkbox"
+						name="accept_terms"
+						label="Accept"
+						:input-class="{ 'opacity-0 absolute h-1 w-1': true, }"
+						outer-class="hidden"
+						wrapper-class="hidden"
+						label-class="hidden"
+						inner-class="hidden"
+						role="presentation"
+						autocomplete="off"
+						tabindex="-1"
+					/>
 					<Button
 						:is-loading="isLoading"
 					>
