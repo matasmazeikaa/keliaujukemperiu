@@ -1,17 +1,31 @@
 import { generateClasses } from '@formkit/themes';
 import { DefaultConfigOptions } from '@formkit/vue';
 
+const sharedTextClasses = {
+	outer: 'w-full md:w-fit',
+	label: 'button-style-1 text-primary-black',
+	help: 'text-xs text-gray-500',
+	messages: 'list-none p-0 mt-1 mb-0',
+	message: 'text-red-500 text-[1.2rem] mb-1',
+};
+
+// eslint-disable-next-line operator-linebreak
+const sharedBoxClasses =
+	'w-full text-primary-black bg-transparent px-24 button-style-1 text-gray border border-secondary-french-gray overflow-hidden focus-within:border-primary';
+
 export default <DefaultConfigOptions>{
 	config: {
 		classes: generateClasses({
 			text: {
-				outer: 'w-full md:w-fit',
-				label: 'button-style-1 text-primary-black',
-				inner: 'flex mt-8 md:mt-16 items-center relative border border-secondary-french-gray overflow-hidden focus-within:border-primary',
-				input: 'w-full text-primary-black leading-none outline-none h-[5.6rem] bg-transparent py-16 px-24 button-style-1 text-gray',
-				help: 'text-xs text-gray-500',
-				messages: 'list-none p-0 mt-1 mb-0',
-				message: 'text-red-500 text-[1.2rem] mb-1',
+				...sharedTextClasses,
+				inner: `flex mt-8 md:mt-16 items-center relative ${sharedBoxClasses}`,
+				input: 'outline-none h-[5.6rem] leading-none',
+				submit: 'btn-primary',
+			},
+			textarea: {
+				...sharedTextClasses,
+				inner: `flex mt-8 md:mt-16 items-start relative ${sharedBoxClasses}`,
+				input: 'outline-none min-h-[14rem] leading-normal py-16 resize-none  w-full',
 				submit: 'btn-primary',
 			},
 			select: {

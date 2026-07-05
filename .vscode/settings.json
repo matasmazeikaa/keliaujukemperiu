@@ -17,5 +17,6 @@
 	// },
 	"eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact", "vue"],
 	"typescript.tsdk": "node_modules/typescript/lib",
-	"cSpell.words": ["Strapi"]
+	"cSpell.words": ["Strapi"],
+	"postman.settings.dotenv-detection-notification-visibility": false
 }
