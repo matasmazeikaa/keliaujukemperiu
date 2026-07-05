@@ -57,7 +57,7 @@ const {
 					/>
 					<FormKit
 						outer-class="!w-full"
-						type="text"
+						type="textarea"
 						name="message"
 						label="Žinutė"
 						placeholder="Kokia informacija domina Jus?"
