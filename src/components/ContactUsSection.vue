@@ -60,7 +60,7 @@ const {
 						type="textarea"
 						name="message"
 						label="Žinutė"
-						placeholder="Pateikite: kokio kemperio/namelio norite, kokiam laikotarpiui ir kitą informaciją"
+						placeholder="Pateikite: kokio kemperio/namelio norite, kokiam laikotarpiui ir kitą informaciją."
 						validation="length:3,1024"
 					/>
 					<FormKit
