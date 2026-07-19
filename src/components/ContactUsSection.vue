@@ -99,7 +99,7 @@ const {
 							El. paštas
 						</p>
 						<a
-							:href="`mailto:${email}`"
+							:href="`mailto:${email || 'info@keliaujukemperiu.lt'}`"
 							class="text-body-2 text-white opacity-75"
 						>
 							{{ email || 'info@keliaujukemperiu.lt' }}
